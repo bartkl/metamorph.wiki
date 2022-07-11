@@ -32,12 +32,14 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 
 Note there's either exactly one statement with predicate `sh:in`, or at least one with predicate `sh:property`, but not both.
 
-#### Inheritance
-Using `sh:and` one can specify a list of node shapes from which to, recursively, inherit properties. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
+#### Shape conjunction
+##### `sh:and`
+Using `sh:and` one can specify a list of shapes, all of which need to be conformed to. Currently, our implementation supports node shapes only.
+
+For purposes in the context of Avro schema generation `sh:and` is interpreted to mean recursively combining all the properties of all the specified node shapes. As soon as there is no `sh:and` left to follow, the recursion bottoms out.
 
 Furthermore:
 * At most one `sh:and` statement is expected.
-* `rdfs:subClassOf` is not supported.
 
 #### Enumerations
 Each stated individual in the list value of the `sh:in` statement becomes an enum symbol.
