@@ -1,3 +1,4 @@
+# SHACL → Apache Avro
 In this document an informal description will be provided of how an Apache Avro schema is generated from a SHACL shapes graph.
 
 Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum schemas. There will need to be a designated root node shape to start the transformation on, which corresponds to the root of the Avro schema.
