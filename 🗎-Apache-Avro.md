@@ -4,8 +4,8 @@ Roughly speaking we will be mapping SHACL node shapes onto Avro records or enum 
 
 ## Used standards
 - [XSD 1.1](https://www.w3.org/XML/Schema#dev)
-- [Avro 1.11.0](https://avro.apache.org/docs/current/spec.html)
-- [SHACL](https://www.w3.org/TR/shacl/)
+- [Avro 1.11.0](https://avro.apache.org/docs/1.11.0/spec.html)
+- [SHACL (20 July 2017)](https://www.w3.org/TR/2017/REC-shacl-20170720/)
 
 ## Mappings
 
