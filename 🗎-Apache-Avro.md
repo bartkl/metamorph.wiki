@@ -118,7 +118,7 @@ Flexibility is key here, both in evolution and validation.
 ### Default values
 Required fields in Avro support the provision of default values, which are a different way of making schema evolution easier. In fact, it provides [full compatibility](https://docs.confluent.io/platform/current/schema-registry/avro.html#full-compatibility), just like making everything optional does. It is, however, less flexible than making everything optional.
 
-The idea, roughly, is that consumers with newer schemas can rely on the default values for missing required fields in older messages, much like optionality would have provided. However, a major difference with optional fields is that default values are only used during reading, not writing. So, a writer can leave out an optional field in the message, but not a required field, regardless of the default value passed along.
+The idea, roughly, is that consumers with newer schemas can rely on the default values for missing required fields in older messages, much like optionality would have provided `null`. However, a major difference with optional fields is that default values are only used during reading, not writing. So, a writer can leave out an optional field in the message, but not a required field, regardless of the default value passed along.
 
 Personally I have not yet seen compelling reasons for not favoring optional values. Again, say, unexpectedly, some writer cannot provide this required field, but it turns out that the message would still be useful. If you're working with optional fields this is no problem. Otherwise, you will have to provide some meaningless value to make the encoding succeed.
 
