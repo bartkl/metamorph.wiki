@@ -97,6 +97,27 @@ If there are `sh:property` statements about a node shape, it is mapped onto the 
 </tr>
 </table>
 
+## Schema evolution considerations
+
+### Don't validate in your schema
+For most purposes, schemas should not be used for validation, since it is very context dependent. For example, some field can be required by one service, but not by another. This unavoidably means that the requiredness cannot be enforced in the schema, and has to be implemented in the consumer application logic.
+
+We must always expect changes to come. Even if we feel certain something is absolutely invariant, it often isn't. All it takes is one counterexample, and your rigid structure will come to haunt you.
+
+### Make everything optional
+So, if implementing validation logic is the responsiblity of the application, what is the purpose of the schema? It's simply to allow for the encoding and decoding of messages between a myriad of producers and consumers, and the differing versions of the schema they may use.
+
+The idea, then, is to let _producers produce what they know, and consumers consume what they need_. You achieve this by making everything optional. This way, encoding and decoding will never break. From there, the consumers can parse the data they managed to decode, and make up their mind on how to validate and handle it.
+
+The take away point is this: Metamorph will - by default - make all fields optional as to enhance maximal compatibility and flexibility in the schema, so that validation concerns are left to the consumers, thus enabling context-dependent requirements along the way.
+
+### Default values
+TODO.
+
+
+### Aliases
+Apache aliases can be used to rename fields and improve compatibility between schemas. For this reason, Metamorph will never map something onto the alias concept.
+
 ## Limitations and notes
 Mapping a SHACL shapes graph onto an Avro schema means transforming a graph structure into a tree. Also, both have their own peculiarities. These lead to certain implications.
 
