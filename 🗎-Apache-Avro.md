@@ -124,6 +124,8 @@ Personally I have not yet seen compelling reasons for not favoring optional valu
 
 Another disadvantage of default values is that they can obscure intent. For example, say some field has `[]` as default value. How can you tell whether the field was missing and the default value used, or if `[]` was the actual value passed? Sure, you can have guidelines in place for this, but with choosing optionality you get it for free: everyone knows what `null` signifies. Things just get simpler.
 
+I'm sure I'm missing something here, since default values are the standard way of Avro to provide full compatibility. Probably there's use cases out there where people wish to have some rudimentary validation, or centralized constraints, perhaps for example in the context of something like a Kafka Topic.
+
 ### Aliases
 Apache aliases can be used to rename fields and improve compatibility between schemas. For this reason, Metamorph will never map something onto the alias concept.
 
