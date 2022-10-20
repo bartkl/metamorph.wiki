@@ -110,6 +110,40 @@ Each stated individual in the list value of the `sh:in` statement becomes an enu
 ==== Records
 If there are `sh:property` statements about a node shape, it is mapped onto the Avro record type. Each of these property shapes are themselves mapped onto Avro record fields.
 
+[cols="1,1,1,1,1",stripes=none]
+|===
+|SHACL 4+|Avro
+
+|`sh:NodeShape`
+4+m|<<Records,Record>>
+
+|`sh:targetClass`
+4+|`name`
+
+|`sh:property`
+4+|`field`
+
+|`sh:path`
+4+|`field name`
+
+|
+4+^m|sh:minCount, sh:maxCount
+
+|
+m|1, 1
+m|0, 1
+m|1, > 1
+m|0, > 1
+
+|`sh:node`
+|<<Node shapes,node shape>>
+.2+.^|`union(null, ...)`
+.2+.^|`array(...)`
+.2+.^|`union(null, array(...))`
+
+|`sh:datatype`
+|<<primitive,primitive>>
+|===
 
 
 ////
