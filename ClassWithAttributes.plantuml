@@ -1,0 +1,9 @@
+@startuml
+
+class Class1{
+    attribute1 : string 0..1
+    attribute2 : dateTime 1..1
+    attribute3 : integer 1..*
+}
+
+@enduml

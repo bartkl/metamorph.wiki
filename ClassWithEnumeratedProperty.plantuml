@@ -1,0 +1,13 @@
+@startuml
+
+class Class1{
+    attribute4 : EnumeratedClass 1..1
+}
+enum EnumeratedClass {
+    Red
+    Yellow
+    Green
+}
+
+
+@enduml

@@ -1,0 +1,10 @@
+@startuml
+
+class Class1{
+    attribute1 : string 0..1
+}
+class Class2
+
+Class1 <|-- Class2
+
+@enduml 
