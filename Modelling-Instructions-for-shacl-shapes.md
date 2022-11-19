@@ -39,10 +39,10 @@ exsh:ExampleNodeShape a sh:NodeShape ;
 
 ### Class with attributes
 
-For these examples, we define attribute as a property with a primitive type (so basically an owl:DatatypeProperty)
-
 ![A class with attributes](./out/ClassWithAttributes/ClassWithAttributes.png
 )
+
+For these examples, we define attribute as a property with a primitive type (so basically an owl:DatatypeProperty)
 
 Attributes become Property shapes in SHACL. There are two ways of modelling (that have the same meaning). Inline as blank nodes:
 
@@ -97,16 +97,112 @@ exsh:attribute1Shape a sh:PropertyShape ;
 
 ```
 
+These 2 representations are identical and will be interpreted in the same way. The decision to explicitly name (give it a URI) a sh:PropertyShape is up to the modeller, but if one PropertyShape is used on many NodeShapes, that its convenient to make it a named individual.
+
+---
+*Because the above representations are identical, for the rest of the examples we'll use the in-line/blank node notation.*
+
+---
+
+
+
 ### Class with association
 
 ![A class with association](./out/ClassWithAssociation/ClassWithAssociation.png)
+
+
+Associations, like attributes, are modelled as sh:PropertyShapes. The difference is that instead of using the sh:datatype attribute, associations point to another object. SHACL allows for 2 ways of doing this:
+
+- sh:node
+    - where you reference another sh:NodeShape, to which the data needs to conform
+- sh:class
+    - where you reference an owl:Class that the target resource needs to be an instance of  
+
+While both are supported by the shacl standard and shacl validations, the difference in their meaning and implications make sh:node less ambiguous and therefore preferred for defining profiles.
+
+
+Using sh:node, this would be modelled as such:
+
+```
+exsh:Class1Shape a sh:NodeShape ;
+    sh:targetClass exvoc:Class1 ;
+    sh:property [
+        sh:path exvoc:hasClass ;
+        sh:maxCount 1 ;
+        sh:node exsh:Class2Shape ;
+    ] .
+
+exsh:CLass2Shape a sh:NodeShape ;
+    sh:targetClass exvoc:Class2 .
+
+
+```
+
+### Class with inheritance
+![A class with inheritance](./out/ClassWithInheritance/ClassWithInheritance.png)
+
+In the next example, we'll discuss inheritance. Inheritance is a tricky concept because it has a different meaning in semantic modelling and data structure modelling respectively.
+
+-Ssemantic modelling
+    -Aany individual of the sub class/specialization is also an individual of the super class/generalization
+    -Ffor example: Rabbit is a Subclass of Mammal, Fluffy is a Rabbit, Fluffy is also a Mammal
+    -In owl this modelled with the owl:subClassOf association.
+-Data structure modelling
+    - Any attribute or association that can be applied to the Superclass/generalization, may also be applied to the sub class/ specialization
+    - For example: for administration purposes the Register would like to assign Buildings a document number. In their model, they decided to make Building a sub class of Document. Structurally, this allows them to define document number once and use it on anything they wish to identify, but this does not mean that a building 'is' a document.
+    - in shacl this is modelled with the sh:and association
+
+Defining model for schema generation, our focus is on data structure modelling. So we are interested in the sh:and behavior. As such the above situation is modelled as follows
+ 
+
+```
+exsh:Class1Shape a sh:NodeShape ;
+    sh:targetClass exvoc:Class1 ;
+    sh:property [
+        sh:path exvoc:attribute1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+    ] .
+
+exsh:CLass2Shape a sh:NodeShape ;
+    sh:targetClass exvoc:Class2 ;
+    sh:and exsh:Class1Shape.
+
+
+```
+
+---
+
+*Note: the use of sh:and, is discouraged. In most situations shape models tend to relatively small, and so its better to 'flatten' the complex taxonomies you find in a semantic model, and just model the properties (attributes/associations) you need directly on the nodeshapes. There are some exceptions with large structural models where this becomes hard to manage. In those cases the use of sh:and is advisable, if only to make the maintenance of the model manageable*
+
+---
 
 ### Enumerated class
 
 ![A class with an enumerated attribute](./out/ClassWithEnumeratedProperty/ClassWithEnumeratedProperty.png)
 
-### Class with inheritance
+In this example we we'll discuss how to model an attribute that is supposed to have an enumerated value. In linked data, an enumerated class is also a class, and therefore the attribute is considered to be an association (owl:ObjectProperty) and in shacl, modelled with sh:node
 
-![A class with inheritance](./out/ClassWithInheritance/ClassWithInheritance.png)
+```
 
+exsh:Class1Shape a sh:NodeShape ;
+    sh:targetClass exvoc:Class1 ;
+    sh:property [
+        sh:path exvoc:attribute4 ;
+        sh:minCount 1;
+        sh:maxCount 1 ;
+        sh:mode exsh:EnumeratedClassShape ;
+    ] .
 
+exsh:EnumeratedClassShape a sh:NodeShape;
+    sh:in (
+        exvoc:Red
+        exvoc:Yellow
+        exvoc:Green
+    ).
+
+```
+
+## Conclusion
+
+We have discussed the most common modelling constructs you will need to define the data structure model of a profile. Any of these can be combined to form more elaborate structures. If you limit yourself to these modelling constructs, your model can be easily transformed into most technology-specific schema's with metamorph.
