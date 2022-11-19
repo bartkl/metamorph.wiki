@@ -118,7 +118,7 @@ Associations, like attributes, are modelled as sh:PropertyShapes. The difference
 - sh:class
     - where you reference an owl:Class that the target resource needs to be an instance of  
 
-While both are supported by the shacl standard and shacl validations, the difference in their meaning and implications make sh:node less ambiguous and therefore preferred for defining profiles.
+While both are supported by the shacl standard and shacl validatiors, the difference in their meaning and implications make sh:node less ambiguous and therefore preferred for defining profiles.
 
 
 Using sh:node, this would be modelled as such:
@@ -143,11 +143,11 @@ exsh:CLass2Shape a sh:NodeShape ;
 
 In the next example, we'll discuss inheritance. Inheritance is a tricky concept because it has a different meaning in semantic modelling and data structure modelling respectively.
 
--Ssemantic modelling
-    -Aany individual of the sub class/specialization is also an individual of the super class/generalization
-    -Ffor example: Rabbit is a Subclass of Mammal, Fluffy is a Rabbit, Fluffy is also a Mammal
-    -In owl this modelled with the owl:subClassOf association.
--Data structure modelling
+- Semantic modelling
+    - Any individual of the sub class/specialization is also an individual of the super class/generalization
+    - For example: Rabbit is a Subclass of Mammal, Fluffy is a Rabbit, Fluffy is also a Mammal
+    - In owl this modelled with the owl:subClassOf association.
+- Data structure modelling
     - Any attribute or association that can be applied to the Superclass/generalization, may also be applied to the sub class/ specialization
     - For example: for administration purposes the Register would like to assign Buildings a document number. In their model, they decided to make Building a sub class of Document. Structurally, this allows them to define document number once and use it on anything they wish to identify, but this does not mean that a building 'is' a document.
     - in shacl this is modelled with the sh:and association
@@ -164,7 +164,7 @@ exsh:Class1Shape a sh:NodeShape ;
         sh:datatype xsd:string ;
     ] .
 
-exsh:CLass2Shape a sh:NodeShape ;
+exsh:Class2Shape a sh:NodeShape ;
     sh:targetClass exvoc:Class2 ;
     sh:and exsh:Class1Shape.
 
