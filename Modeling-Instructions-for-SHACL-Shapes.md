@@ -1,4 +1,3 @@
-
 ## Introduction
 
 As input specification for Metamorph we use SHACL. However,
@@ -21,12 +20,10 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 prefix xsd: <http://example.com/ns#> .
 ```
 
-## Modeling
-
-### Classes
+## Modeling classes
 In SHACL, classes translate to a node shape with a target class corresponding to an OWL or RDF class as defined in your vocabulary.
 
-#### Simple class
+### Simple class
 Let's start with a simple class definition in the UML Model. 
 
 ![A simple class](./out/Class/Class.png)
@@ -38,7 +35,7 @@ exsh:ExampleNodeShape a sh:NodeShape ;
     sh:targetClass exvoc:Class1 .
 ```
 
-#### Class with attributes
+### Class with attributes
 
 ![A class with attributes](./out/ClassWithAttributes/ClassWithAttributes.png
 )
