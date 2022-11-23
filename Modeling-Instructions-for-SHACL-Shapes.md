@@ -136,7 +136,7 @@ exsh:Class2Shape a sh:NodeShape ;
 
 In the next example, we'll discuss inheritance. Inheritance is a tricky concept because it has a different meaning in semantic modeling and data structure modeling.
 
-##### _Semantic modeling_
+#### _Semantic modeling_
 Any individual of the subclass/specialization is also an individual of the superclass/generalization.
 
 For example: say `Rabbit` is a subclass of `Mammal`, `Fluffy` is a `Rabbit`, then `Fluffy` is also a `Mammal`. In OWL this is modeled with the `owl:subClassOf` association.
