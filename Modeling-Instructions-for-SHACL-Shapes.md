@@ -167,10 +167,9 @@ exsh:Class2Shape a sh:NodeShape ;
 ```
 
 ---
+*Note: the use of `sh:and` is discouraged. In most situations shape graphs tend to be relatively small, so it's better to 'flatten' the complex taxonomies you find in a semantic model and just model the properties (attributes and associations) you need directly on the node shapes.*
 
-*Note: the use of `sh:and` is discouraged. In most situations shape graphs tend to be relatively small, so it's better to 'flatten' the complex taxonomies you find in a semantic model and just model the properties (attributes and associations) you need directly on the node shapes.
-
-There are some exceptions with large structural models where this becomes hard to manage. In those cases the use of `sh:and` is advisable, if only to make the maintenance of the model manageable.*
+*There are some exceptions with large structural models where this becomes hard to manage. In those cases the use of `sh:and` is advisable, if only to make the maintenance of the model manageable.*
 
 ---
 
