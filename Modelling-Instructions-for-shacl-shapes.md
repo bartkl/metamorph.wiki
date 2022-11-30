@@ -33,8 +33,8 @@ lets start with a simple class definition. In the UML Model. In SHACL this trans
 this would be expressed in the following way in SHACL.
 
 ```
-exsh:ExampleNodeShape a sh:NodeShape ;
-    sh:targetClass exvoc:Class1 .
+exsh:ExampleNodeShape a sh:NodeShape ; # the shape that definies the data structure.
+    sh:targetClass exvoc:Class1 . # elements of this class will be validated against this NodeShape
 ```
 
 ### Class with attributes
@@ -49,9 +49,9 @@ Attributes become Property shapes in SHACL. There are two ways of modelling (tha
 ```
 exsh:ExampleNodeShape a sh:NodeShape ;
     sh:targetClass exvoc:Class1 ;
-    sh:property [
+    sh:property [                   
         sh:path exvoc:attribute1 ;
-        sh:datatype xsd:string ;
+        sh:datatype xsd:string ; 
         sh:maxCount 1 ;
     ] ;
     sh:property [
