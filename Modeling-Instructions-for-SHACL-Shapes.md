@@ -20,10 +20,12 @@ prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 prefix xsd: <http://example.com/ns#> .
 ```
 
-## Modeling classes
+## Modeling
+
+### Classes
 In SHACL, classes translate to a node shape with a target class corresponding to an OWL or RDF class as defined in your vocabulary.
 
-### Simple class
+#### Simple class
 Let's start with a simple class definition in the UML Model. 
 
 ![A simple class](./out/Class/Class.png)
@@ -35,7 +37,7 @@ exsh:ExampleNodeShape a sh:NodeShape ;
     sh:targetClass exvoc:Class1 .
 ```
 
-### Class with attributes
+#### Class with attributes
 
 ![A class with attributes](./out/ClassWithAttributes/ClassWithAttributes.png
 )
@@ -133,7 +135,7 @@ exsh:Class2Shape a sh:NodeShape ;
 
 In the next example, we'll discuss inheritance. Inheritance is a tricky concept because it has a different meaning in semantic modeling and data structure modeling.
 
-#### _Semantic modeling_
+##### _Semantic modeling_
 Any individual of the subclass/specialization is also an individual of the superclass/generalization.
 
 For example: say `Rabbit` is a subclass of `Mammal`, `Fluffy` is a `Rabbit`, then `Fluffy` is also a `Mammal`. In OWL this is modeled with the `owl:subClassOf` association.
@@ -164,9 +166,10 @@ exsh:Class2Shape a sh:NodeShape ;
 ```
 
 ---
-*Note: the use of `sh:and` is discouraged. In most situations shape graphs tend to be relatively small, so it's better to 'flatten' the complex taxonomies you find in a semantic model and just model the properties (attributes and associations) you need directly on the node shapes.*
 
-*There are some exceptions with large structural models where this becomes hard to manage. In those cases the use of `sh:and` is advisable, if only to make the maintenance of the model manageable.*
+*Note: the use of `sh:and` is discouraged. In most situations shape graphs tend to be relatively small, so it's better to 'flatten' the complex taxonomies you find in a semantic model and just model the properties (attributes and associations) you need directly on the node shapes.
+
+There are some exceptions with large structural models where this becomes hard to manage. In those cases the use of `sh:and` is advisable, if only to make the maintenance of the model manageable.*
 
 ---
 
@@ -199,4 +202,4 @@ We have discussed the most common modeling constructs you will need to define th
 <br /><br />
 
 _Author_: Joep van Genuchten<br />
-_Editor_: Bart Kleijngeld
+_Edited by_: Bart Kleijngeld
