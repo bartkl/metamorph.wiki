@@ -196,3 +196,6 @@ exsh:EnumeratedClassShape a sh:NodeShape;
 
 ## Conclusion
 We have discussed the most common modeling constructs you will need to define the data structure model of a profile. Any of these can be combined to form more elaborate structures. If you limit yourself to these modeling constructs, your model can easily be transformed into many technology-specific schemas with Metamorph.
+
+_Author_: Joep van Genuchten
+_Editor_: Bart Kleijngeld
