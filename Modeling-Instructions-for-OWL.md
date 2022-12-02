@@ -81,7 +81,7 @@ ex:ClassA a owl:Class ;
     owl:disjointWith ex:ClassC .
 ```
 
-While this relationship is not typically used in rendering schema's, declaring that two sets are disjoint can give a lot of context to the intended meaning of a definition and can be very useful when integrating datasets from different domains
+While this relationship is not typically used in rendering schemas, declaring that two sets are disjoint can give a lot of context to the intended meaning of a definition and can be very useful when integrating datasets from different domains
 
 
 ## Properties of things
@@ -176,5 +176,5 @@ ex:wrote a owl:ObjectProperty ;
     rdfs:range ex:Book, ex:Poem, ex:Essay, ex:Report .
 ```
 
-Most schema's ignore this information, but for generating UML Class Diagrams this is useful information, as it significantly reduces the amount of association lines that need to be drawn. 
+Most schemas ignore this information, but for generating UML Class Diagrams this is useful information, as it significantly reduces the amount of association lines that need to be drawn. 
 
