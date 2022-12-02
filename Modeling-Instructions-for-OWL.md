@@ -1,11 +1,11 @@
 ## Introduction
 
-The Web Ontology Language (owl) is the standard we use to model data vocabularies. It's foundation on predicate logic and the open world assumption, makes that it allows us to model definitions in a manner that makes them reusable across use cases (applications/datasets).
+The Web Ontology Language (owl) is the standard we use to model data vocabularies. Its foundation on predicate logic and the open world assumption, makes that it allows us to model definitions in a manner that makes them reusable across use cases (applications/datasets).
 
 
 ## Annotations
 
-The things we want to define in our vocabulary models might have labels and definitions in different languages. Metamorph uses the labels to render the objects in a schema in a specific language if so specified. If the schema supports this, it will also render the definitions inside the schema. For the definition, the value with the @en language tag is used by default.
+The things we want to define in our vocabulary models might have labels and definitions in different languages. Metamorph uses the labels to render the objects in a schema in a specific language if so specified. If the schema supports this, it will also render the definitions inside the schema. For the definition, the value with the `@en` language tag is used by default.
 
 ```ttl
 ex:ClassA a owl:Class ;
@@ -13,10 +13,9 @@ ex:ClassA a owl:Class ;
     skos:prefLabel "KlasseA"@nl ;
     skos:definition "A class that can be used for the purposes of this definition"@en ;
     skos:definition "een Klasse die gebruikt kan worden ten behoeve van "@nl .
-
 ```
 
-As you can see, metamorph prefers the use of skos annotations. However, many standards annotate their definitions with rdfs:label and rdfs:commment. So metamorph supports this syntax as well. However, if multiple labels/comments in the same language are assigned to the same class, this might result in unexpected behavior in how these annotations are added to the schema. 
+As you can see, Metamorph prefers the use of SKOS annotations. However, many standards annotate their definitions with `rdfs:label` and `rdfs:commment`. So Metamorph supports this syntax as well. However, if multiple labels/comments in the same language are assigned to the same class, this might result in unexpected behavior in how these annotations are added to the schema. 
 
 ```ttl
 ex:ClassA a owl:Class ;
@@ -24,16 +23,14 @@ ex:ClassA a owl:Class ;
     rdfs:label "KlasseA"@nl ;
     rdfs:comment "A class that can be used for the purposes of this definition"@en ;
     rdfs:comment "een Klasse die gebruikt kan worden ten behoeve van "@nl .
-
 ```
 
-
 ## Things 
-In this section we'll look at how to model things and sets of things
+In this section we'll look at how to model things and sets of things.
 
-### Sets of things (Classes)
+### Sets of things (classes)
 
-In data we often want to use 1 definition to describe many individuals. For example, we want a way to talk about all cars as supposed to having to list all the cars we want to refer to individually. In OWL, this is modeled using the owl:Class.
+In data we often want to use a single definition to describe many individuals. For example, we want a way to talk about all cars as opposed to having to list all the cars we want to refer to individually. In OWL, this is modeled using `owl:Class`.
 
 An example with a label and a defintion in two languages can be found below.
 
@@ -43,13 +40,11 @@ ex:ClassA a owl:Class ;
     skos:prefLabel "KlasseA"@nl ;
     skos:definition "A class that can be used for the purposes of this definition"@en ;
     skos:definition "een Klasse die gebruikt kan worden ten behoeve van "@nl .
-
-
 ```
 
 ### Individual things (records)
 
-Individuals are typically the individual things about which we store information. In the context of data modeling and schema generation, we use them to model enumerations in an enumerated class. 
+Individuals are typically the individual things about which we store information. These individuals aren't necessarily an instance of some class. In the context of data modeling and schema generation, we tend to use them to model enumerations in an enumerated class.
 
 ```ttl
 ex:individual1 a ex:SomeEnumeration ;
@@ -58,39 +53,39 @@ ex:individual1 a ex:SomeEnumeration ;
     skos:definition "an example individual that may be one choice in an enumerated class"@en .
 ```
 
-### Relationships Between Sets Of Things
+### Relationships between sets of things
 Sometimes we know something about how sets of things relate to each other that we want to express in a model.
 
-#### Subset relation
-If all individuals of set A are also members of set B than we can say that set A is a subset of set B. An example if this would be that all Dogs are Mammals. 
+#### Subset
+If all individuals of set A are also members of set B, then we can say that set A is a subset of set B. An example of this would be that all dogs are mammals.
 
- In Owl, this is modeled using the subClassOF relationship.
+In RDFS/OWL, this is modeled using the `rdfs:subClassOf` relationship:
 
 ```ttl
-ex:ClassA a owl:Class ;
-    rdfs:subClassOf ex:ClassB .
+ex:Dogs a owl:Class ;
+    rdfs:subClassOf ex:Mammals .
 ```
-
 
 #### Disjoint sets
 
-Sometimes we know that two sets share no individuals. An example is the set of Fish and the set of Mammals. 
+Sometimes we know that two sets share no individuals. An example is the set of fish and the set of mammals. We can express this in OWL as follows:
 
 ```ttl
-ex:ClassA a owl:Class ;
-    owl:disjointWith ex:ClassC .
+ex:Fish a owl:Class ;
+    owl:disjointWith ex:Mammals .
 ```
 
-While this relationship is not typically used in rendering schemas, declaring that two sets are disjoint can give a lot of context to the intended meaning of a definition and can be very useful when integrating datasets from different domains
-
+While this relationship is not typically used in rendering schemas, declaring that two sets are disjoint can give a lot of context to the intended meaning of a definition, and can be very useful when integrating datasets from different domains.
 
 ## Properties of things
 
 Now that we are able to define things, we'd like to also be able to define characteristics of these things.
 
-### Simple value properties of things (DatatypeProperties)
+### Simple values (datatype properties)
 
-Many properties we'd like to capture about things take simple values, such as 'name' or 'age'. For this we use the owl:DatatypeProperty.
+Many properties we'd like to capture about things take on simple values, such as `name` which is a string, or `age` which is a floating point number.
+
+To model simple values as properties, we use `owl:DatatypeProperty`:
 
 ```ttl
 ex:name a owl:DatatypeProperty ;
@@ -100,11 +95,11 @@ ex:name a owl:DatatypeProperty ;
     rdfs:range xsd:string .
 ```
 
-Out of the box, metamorph knows how to translate the primitive value definitions specified in the xsd namespace to the primitive values as defined in, the different target schema definitions
+Out of the box, Metamorph knows how to map the primitive value definitions specified in the `xsd` namespace onto those of the target schema.
 
-### Relationships between things (ObjectProperties)
+### Relations to other objects (object properties)
 
-Other properties of things are actually relationships between things. For example "livesIn" is a property of a person, but the value is typically a settlement or region about which we want to say other things.  
+Other properties of things are actually relationships between things. For example, `ex:livesIn` is a property of a person, but the value is typically a settlement or region about which we want to say other things.  
 
 ```ttl
 ex:livesIn a owl:ObjectProperty ;
@@ -114,20 +109,27 @@ ex:livesIn a owl:ObjectProperty ;
     rdfs:range ex:Settlement , ex:Region, ex:Country .
 ```
 
-### Special Relationships
+### Special relationships
 Sometimes relationships behave in a specific way.
 
-#### Transitive ObjectProperties
+#### Transitive object properties
 
-Sometimes relationships are transitive, meaning that if 
+Sometimes relationships are transitive. What that means is explained best by an example.
 
-- a-b is true
-- and b-c is true, then
-- a-c is also true
+Consider the relation "smaller than". Say we know that:
 
-Examples are 'smaller than' or 'is contained within'. 
+- Alice is smaller than Bob
+- Bob is smaller than Carol
 
-In owl, this is modeled with the owl:TransitiveProperty relationship. All owl:TransitiveProperty are also owl:ObjectProperties and may be interpreted as such.
+Because "smaller than" is transitive, we can infer:
+
+- Alice is smaller then Carol
+
+So, in general:
+
+> A transitive property is such that if `A` relates to `B`, and `B` relates to `C`, then `A` also relates to `C`.
+
+In OWL, this is modeled with the `owl:TransitiveProperty` relationship:
 
 ```ttl
 ex:smallerThan a owl:TransitiveProperty ;
@@ -136,14 +138,18 @@ ex:smallerThan a owl:TransitiveProperty ;
     rdfs:range ex:PhysicalObject .
 ```
 
-#### Symmetric ObjectProperties
+Note that `owl:TransitiveProperty` are subproperties of `owl:ObjectProperties` and may therefore be interpreted as such.
 
-Sometimes a relationship from a-b is automatically also true for b-a. For instance 'hasFamilyMember'. In owl, this is modeled as a owl:SymmetricProperty
+#### Symmetric object properties
+
+Sometimes a relationship from `A` to `B` is implicitly also true from `B` to `A`. For instance, if Alice if family of Bob, then Bob is also family of Alice.
+
+The symmetric relation `ex:hasFamilyMember` can be modeled in OWL as follows:
 
 ```ttl
-ex:isColleagueOF a owl:SymmetricProperty ;
+ex:hasFamilyMember a owl:SymmetricProperty ;
     skos:label "isCollegaVan"@nl ; 
-    skos:definition "relates a person to another person they are working with"@en ;
+    skos:definition "relates a person to another person who are family"@en ;
     rdfs:domain ex:Person ;
     rdfs:range ex:Person ;
 ```
