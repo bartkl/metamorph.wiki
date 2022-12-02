@@ -124,6 +124,9 @@ To eliminate this issue, properties that cause it are simply ignored in the tran
 ### Limited cardinality support
 Avro schemas only support cardinalities of `0`, `1` and `*` (more than `1`). The mapping table shows how to deal with SHACL's finer grained cardinalities.
 
+### Aliases
+Apache aliases can be used to rename fields and improve compatibility between schemas. For this reason, Metamorph will never map something onto the alias concept.
+
 ### Easy schema evolution
 Metamorph chooses to make all fields optional to make schema evolution fully compatible and easy. See [[Schema Evolution Considerations]] for more information.
 
