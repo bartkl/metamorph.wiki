@@ -158,29 +158,29 @@ ex:hasFamilyMember a owl:SymmetricProperty ;
 
 Sometimes we want to specify how different properties relate to each other.
 
-#### SubProperties
+#### Subproperties
 
-Sometimes a relation is a special case of another relation. For example hasSibling and hasFamilyMember. This is mostly relevant for when you want to query data, in which case a query on 'hasFamilyMember' should ideally also return the hasSibling relation. his is modeled using rdfs:subPropertyOf
+Sometimes a relation is a special case of another relation. For example: `ex:hasSibling` is a specialization of `ex:hasFamilyMember`. This is mostly relevant for when you want to query data, in which case a query on `ex:hasFamilyMember` should ideally also return the `ex:hasSibling` relation. This is modeled using `rdfs:subPropertyOf`:
 
 ```ttl
 ex:hasSibling a owl:SymmetricProperty ;
     rdfs:subPropertyOf ex:hasFamilyMember ; 
-    skos:definition "When two people share 1 or more parents"@en ;
+    skos:definition "When two people share one or more parents"@en ;
     rdfs:domain ex:Person ;
     rdfs:range ex:person
 ```
 
-#### Inverse Properties
+#### Inverse properties
 
-Sometimes there are relationships that the inverse of each other. For example a person has a 'wrote' relationship to a book, than that book has a 'was written by' relationship to the person. This is modeled using the owl:inverseOf relationship
+Sometimes there are relationships that are inverse of each other. For example, if a person has a "wrote" relationship to a book, then that book has a "was written by" relationship to that person. This is modeled using the `owl:inverseOf` relationship:
 
 ```ttl
 ex:wrote a owl:ObjectProperty ;
     owl:inverseOf ex:wasWrittenBy ;
-    skos:definition "the relationship between the author and w written work"@en ;
+    skos:definition "the relationship between the author and written work"@en ;
     rdfs:domain ex:Person ;
     rdfs:range ex:Book, ex:Poem, ex:Essay, ex:Report .
 ```
 
-Most schemas ignore this information, but for generating UML Class Diagrams this is useful information, as it significantly reduces the amount of association lines that need to be drawn. 
+Most schemas ignore this information, but for generating UML class diagrams this is useful information, as it significantly reduces the amount of association lines that need to be drawn. 
 
