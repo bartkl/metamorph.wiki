@@ -33,7 +33,7 @@ In this section we'll look at how to model things and sets of things
 
 ### Sets of things (Classes)
 
-In data we often want to use 1 definition to describe many individuals. For example, we want a way to talk about all cars as supposed to having to list all the cars we want to refer to individually. In OWL, this is modelled using the owl:Class.
+In data we often want to use 1 definition to describe many individuals. For example, we want a way to talk about all cars as supposed to having to list all the cars we want to refer to individually. In OWL, this is modeled using the owl:Class.
 
 An example with a label and a defintion in two languages can be found below.
 
@@ -49,7 +49,7 @@ ex:ClassA a owl:Class ;
 
 ### Individual things (records)
 
-Individuals are typically the individual things about which we store information. In the context of data modelling and schema generation, we use them to model enumerations in an enumerated class. 
+Individuals are typically the individual things about which we store information. In the context of data modeling and schema generation, we use them to model enumerations in an enumerated class. 
 
 ```ttl
 ex:individual1 a ex:SomeEnumeration ;
@@ -64,7 +64,7 @@ Sometimes we know something about how sets of things relate to each other that w
 #### Subset relation
 If all individuals of set A are also members of set B than we can say that set A is a subset of set B. An example if this would be that all Dogs are Mammals. 
 
- In Owl, this is modelled using the subClassOF relationship.
+ In Owl, this is modeled using the subClassOF relationship.
 
 ```ttl
 ex:ClassA a owl:Class ;
@@ -127,7 +127,7 @@ Sometimes relationships are transitive, meaning that if
 
 Examples are 'smaller than' or 'is contained within'. 
 
-In owl, this is modelled with the owl:TransitiveProperty relationship. All owl:TransitiveProperty are also owl:ObjectProperties and may be interpreted as such.
+In owl, this is modeled with the owl:TransitiveProperty relationship. All owl:TransitiveProperty are also owl:ObjectProperties and may be interpreted as such.
 
 ```ttl
 ex:smallerThan a owl:TransitiveProperty ;
@@ -138,7 +138,7 @@ ex:smallerThan a owl:TransitiveProperty ;
 
 #### Symmetric ObjectProperties
 
-Sometimes a relationship from a-b is automatically also true for b-a. For instance 'hasFamilyMember'. In owl, this is modelled as a owl:SymmetricProperty
+Sometimes a relationship from a-b is automatically also true for b-a. For instance 'hasFamilyMember'. In owl, this is modeled as a owl:SymmetricProperty
 
 ```ttl
 ex:isColleagueOF a owl:SymmetricProperty ;
@@ -154,7 +154,7 @@ Sometimes we want to specify how different properties relate to each other.
 
 #### SubProperties
 
-Sometimes a relation is a special case of another relation. For example hasSibling and hasFamilyMember. This is mostly relevant for when you want to query data, in which case a query on 'hasFamilyMember' should ideally also return the hasSibling relation. his is modelled using rdfs:subPropertyOf
+Sometimes a relation is a special case of another relation. For example hasSibling and hasFamilyMember. This is mostly relevant for when you want to query data, in which case a query on 'hasFamilyMember' should ideally also return the hasSibling relation. his is modeled using rdfs:subPropertyOf
 
 ```ttl
 ex:hasSibling a owl:SymmetricProperty ;
@@ -166,7 +166,7 @@ ex:hasSibling a owl:SymmetricProperty ;
 
 #### Inverse Properties
 
-Sometimes there are relationships that the inverse of each other. For example a person has a 'wrote' relationship to a book, than that book has a 'was written by' relationship to the person. This is modelled using the owl:inverseOf relationship
+Sometimes there are relationships that the inverse of each other. For example a person has a 'wrote' relationship to a book, than that book has a 'was written by' relationship to the person. This is modeled using the owl:inverseOf relationship
 
 ```ttl
 ex:wrote a owl:ObjectProperty ;
