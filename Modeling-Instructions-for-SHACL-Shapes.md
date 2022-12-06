@@ -186,7 +186,7 @@ exsh:Class1Shape a sh:NodeShape ;
         sh:path exvoc:attribute4 ;
         sh:minCount 1;
         sh:maxCount 1 ;
-        sh:mode exsh:EnumeratedClassShape ;
+        sh:node exsh:EnumeratedClassShape ;
     ] .
 
 exsh:EnumeratedClassShape a sh:NodeShape;
