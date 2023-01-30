@@ -16,6 +16,11 @@ Metamorph maintainers will look at these reports and go through the following st
   b. If so, the issue becomes a task. The maintainer does this by filling in the lacking information.
 
 ### Tasks
-Tasks are issues that actually encapsulate work to be done. These are then managed in the Projects board, where they can be planned and where their progress can be tracked. Tasks are further categorized by labels and milestones.
+Tasks are issues that actually encapsulate work to be done. They always stem from reports.
+
+Tasks are then managed in the Projects board, where they can be planned and where their progress can be tracked. Tasks are further categorized by labels and milestones.
 
 ## Discussions
+Whenever there's ideas to discuss, feel free to create a discussion.
+
+Maintenance involves archiving those that are done or no longer relevant from time to time.
