@@ -25,6 +25,9 @@ The project enables issues to be planned, their status to be maintained and trac
 
 Important to realize: the issues (tasks) you wish to maintain in the project need to be imported first. This is done in the _Inventory_ view.
 
+## Milestones
+No hard guidance is currently prescribed for the use of milestones. Use them whenever they feel useful to group tasks together.
+
 ## Discussions
 Whenever there's ideas to discuss, feel free to create a discussion.
 
