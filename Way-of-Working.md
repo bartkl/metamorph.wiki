@@ -20,6 +20,11 @@ Tasks are issues that actually encapsulate work to be done. They always stem fro
 
 Tasks are then managed in the Projects board, where they can be planned and where their progress can be tracked. Tasks are further categorized by labels and milestones.
 
+## Project
+The project enables issues to be planned, their status to be maintained and tracked, and to simply have a board view for overview.
+
+Important to realize: the issues (tasks) you wish to maintain in the project need to be imported first. This is done in the _Inventory_ view.
+
 ## Discussions
 Whenever there's ideas to discuss, feel free to create a discussion.
 
